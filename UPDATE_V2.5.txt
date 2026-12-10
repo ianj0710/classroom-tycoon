@@ -1,0 +1,30 @@
+CLASSROOM TYCOON V2.5 — Board redesign and property trading
+
+DEPLOYMENT
+Close all live game rooms first. Extract this cumulative update ZIP, replace the matching files in your existing classroom-tycoon GitHub repository (keep public/, src/, test/ paths), and commit to main. Cloudflare will redeploy automatically. Open a fresh room and refresh all devices. No changes to Firebase, Cloudflare bindings or wrangler configuration. The update is based on V2.4; it includes V2.3/V2.4 features. Do not deploy over a newer customised version without merging differences.
+
+BOARD
+32 spaces, 17 classrooms and eight distinct colour groups. The approved preview had repeated level numbers; the functional levels are numbered in clockwise progression for unambiguous upgrades:
+1 Brown: 0.11, 1.4
+2 Light blue: 1.1, 1.2, 1.3
+3 Pink: 1.5, 1.6
+4 Yellow: 3.5, 3.5a
+5 Purple: 2.7, 2.8
+6 Green: 2.4, 2.3
+7 Red: 4.2, 4.1
+8 Navy: 5.1, 5.2
+The bottom event-card square is now a classroom. Existing crest, school photograph, logos, clockwise animation and corner locations preserved. Client and server import the same board data. Upgrade costs for levels 1–8: £50, £75, £100, £125, £150, £175, £175, £200. Displayed property prices match the approved preview.
+
+TRADING
+Choose Swap / trade properties, then the other player, one property to give, one to receive (either may be omitted if cash makes up that side), and an optional cash adjustment. No question is needed. Players can make offers at any point in normal play without stopping the active turn or lesson timer. Human recipients can accept or decline; sender can withdraw. Offers expire after 30 seconds of unpaused play. One pending offer per player. CPU accepts instantly when net value received is at least printed property value; it cannot give away money or property for less than face value. The server revalidates ownership, cash and permission when accepted; no exchange before consent. Properties involved in the active offer/question, and classrooms in developed colour sets, cannot be traded. Complete sets allow upgrades at the normal end-of-turn upgrade opportunity. No auctions or historical records. 300 question entries and no Learning Rewards remain unchanged.
+
+VERIFICATION
+18 local Node tests pass, including engine and mocked room API, board consistency, trade consent, cash/ownership validation, expiration, computer trades, and upgrades unlocked by trades. JavaScript syntax checks pass. Actual artwork visually inspected. Browser navigation to the local test server was blocked in the available environment, so deployed multiplayer UI testing is still needed.
+
+LIVE TEST CHECKLIST
+1. Host a fresh room, join two separate pupil browsers, start a game.
+2. Check the new 32-space board; each colour must match the purchase/upgrade rules.
+3. Once both pupils own a property, offer a swap (or cash purchase). Confirm recipient sees the offer and can accept/decline. Verify ownership, cash and wealth on both screens.
+4. Try a trade to complete a colour group; upgrade during the normal upgrade opportunity.
+5. Try an expired offer, withdrawal, insufficient cash, and a CPU trade. Confirm gameplay and timer continue normally.
+6. Check teacher pause/resume and end/close session. Confirm no extra questions appear while waiting.

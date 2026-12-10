@@ -1,0 +1,15 @@
+CLASSROOM TYCOON V2.7 — School Bank and end-of-game celebration
+
+Close active games before deploying. Extract and merge this package into the existing classroom-tycoon GitHub repository at its root, replacing matching files. Commit to main for the usual Cloudflare deployment. Includes both live game and /demo. No Firebase or new Cloudflare configuration.
+
+SCHOOL BANK
+- Cash cannot go below zero through normal gameplay. £100, £250 or £500 loan, one outstanding loan per player, fixed 10% interest. Repay the full debt when affordable. Manual bank actions on your turn before rolling or at the upgrade stage.
+- If a correct purchase or upgrade cannot be paid in cash, automatically take the smallest sufficient loan (or £500 if more is needed), then sell properties at 50% of original cost as needed. Protect the colour group being upgraded. No loan/sale if the question fails or the full optional purchase cannot be afforded. Purchase offer previews required funding.
+- For compulsory rent, fees and penalties, apply the same automatic funding process. Sell lower-priced undeveloped properties first, then developed properties if necessary (sell the affected group's upgrades at half cost before breaking it up). If no funding/assets remain, pay the available balance only; no bankruptcy or player elimination. The activity feed identifies unpaid amounts. CPU players follow the same automatic funding rules.
+- Trades require available cash; use the School Bank before agreeing to a trade if needed. Existing trade validation prevents overdrafts.
+- Outstanding principal plus interest is deducted from final net wealth. Debt and transactions appear in the UI.
+
+AWARDS
+- Automatic results dialog when the game ends, including teacher-ended games. Classroom Tycoon (highest net wealth), Knowledge Champion (most correct answers), Property Mogul (most properties). Pupils see their board including CPU competitors; teachers see class-wide human-only awards. Tied winners share awards. Confetti falls for a few seconds and respects reduced-motion settings. Dismiss and reopen using View awards. No retained records.
+
+Verification: 43 local automated tests passed, including loans, forced sales, insufficient funds, end-of-game debt, private upgrades and award ties; JavaScript syntax checked. Browser visual testing and deployed multiplayer testing remain outstanding. Suggested: open demo, borrow and repay; switch to teacher view and end game, then check both sets of awards and confetti. Test a live room with two pupils; force a shortfall and confirm the activity feed and ownership changes. No changes to the board, question bank, steal rules or game duration.

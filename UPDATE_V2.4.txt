@@ -1,0 +1,7 @@
+Classroom Tycoon V2.4 — cumulative update from V2.2/V2.3
+
+Close all live rooms before deployment. Extract the ZIP and replace corresponding files in the existing GitHub repository, preserving their paths. Commit to main and let Cloudflare redeploy. Start a fresh room. No Firebase, bindings or configuration changes are required.
+
+Changes: 300 question entries (100 each OCR GCSE Computer Science, Eduqas GCSE Business, Edexcel GCSE Business). Shared Business concepts appear in both course banks where relevant. Existing topic filters and independent shuffled decks retained. Each question has four distinct options, shuffled when shown. Learning Rewards removed from teacher setup, pupil UI and server actions; waiting pupils do not draw questions. Normal game challenges are unchanged. V2.3 token selection, counter animations, teacher spectating, upgrade markers, sound and favicon retained. No trading or auctions.
+
+Validation: 11 local Node tests passed, including question bank structure, absence of waiting-player question draws, core game mechanics and mock room API. No deployed browser test performed. New questions are teacher-reviewable practice items, not official exam-board questions.

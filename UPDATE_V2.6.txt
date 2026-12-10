@@ -1,0 +1,15 @@
+CLASSROOM TYCOON V2.6 — live game and public demo
+
+Close active games before updating. Extract this archive and merge the folders into the existing classroom-tycoon GitHub repository, replacing matching files. Keep the remaining repository files and assets. Commit to main; Cloudflare will redeploy. No additional Firebase or Cloudflare setup is required.
+
+- School Events and Student Success cards spin from the bottom-right of the board into a central overlay; effects resolve automatically. Dice and ownership changes animate. Reduced-motion settings are respected.
+- Purchased properties have owner-coloured outlines and an outer-edge owner label; the original property colour group remains visible. Ownership follows accepted trades.
+- Important activity feed: purchases, rent paid/received, rewards, fees, trades and upgrade outcomes. Green amounts are income; red amounts are expenditure. Left of the board on wide screens, below on smaller screens.
+- Human dice roll deadline: 30 seconds, then automatic roll. Questions: up to 60 seconds each; eligible questions open for steals after 15 seconds. First correct steal wins £50 and resolves that question. A wrong steal cannot be retried. Only the current question is reused, no new bonus questions. The active player's original challenge fails if a rival steals it successfully.
+- Upgrade challenges are private, with no steals. One attempt per turn. Two correct answers required, or three for Centre of Excellence; the first wrong answer or timeout ends the attempt, without charging the fee. After success or failure the turn ends. Headmaster's Office remains private, three correct within 60 seconds total.
+- All 300 existing classroom question entries and the 24 separate demo sample questions retained. The public demo has the same rules but no steal opportunities, as there are no other human participants.
+- No changes to rents or other prices. 45-minute default session retained.
+
+Verification: npm test passed 30 local automated tests, including live/demo private upgrades, rejection of forged steal requests, question timing, single-winner steals, cash activity, trading, and mock room lifecycle. All JavaScript files pass node --check. Real browser visuals and Cloudflare multiplayer deployment still require a live test.
+
+Suggested quick test: host a fresh game with two human players. Let the dice timer expire; wait 15 seconds on a property question and try a steal. Test a trade, check owner outlines, then complete a colour set and deliberately fail an upgrade; check there is no retry or steal button. Trigger an event card and compare cash balance with the activity feed. Repeat upgrade in /demo/.

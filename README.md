@@ -37,3 +37,6 @@ This pilot uses short HTTPS polling (2.5 seconds during play, 4 seconds in waiti
 ## Verification
 
 `npm test` passes eight tests (including 1–40 allocation, exact board ordering, purchase/feedback, upgrade, office challenge, simulation and mock Durable Object routing/session lifecycle). Node syntax checks pass. The room test mocks the Cloudflare runtime; this does not prove live deployment or multiple-device performance. Test at the workers.dev address before class use. Actual deployment, Cloudflare runtime integration, browser playtest and load testing remain to be performed.
+
+## Current release V2.7
+See UPDATE_V2.7.txt for current rules and deployment instructions; it supersedes older pilot descriptions above.
