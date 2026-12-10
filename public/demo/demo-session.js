@@ -18,7 +18,7 @@ export async function demoAPI(route,p={}){
  if(route==='catalog')return catalog();
  if(route==='create'){
   if(!Object.hasOwn(BANK,p.subject))throw Error('Choose a subject.');
-  const config={subject:p.subject,topics:catalog()[p.subject],duration:[5,10,15].includes(p.duration)?p.duration:10,cash:1500,questionSeconds:60};
+  const config={subject:p.subject,topics:catalog()[p.subject],duration:[5,10,15].includes(p.duration)?p.duration:10,cash:1500,questionSeconds:60,fillBots:true};
   const board=makeBoard([{id:'demo',name:'DEMO',piece:PIECES.includes(p.piece)?p.piece:'book'}],config,now);
   // Pre-owned properties intentionally illustrate the trading mechanic; all other rules are unchanged.
   for(const [j,seat] of [[1,0],[3,1],[5,2],[6,3],[7,0]]){board.props[j].owner=seat;board.players[seat].cash-=B[j].price;}

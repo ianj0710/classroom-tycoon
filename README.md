@@ -40,3 +40,9 @@ This pilot uses short HTTPS polling (2.5 seconds during play, 4 seconds in waiti
 
 ## Current release V2.7
 See UPDATE_V2.7.txt for current rules and deployment instructions; it supersedes older pilot descriptions above.
+
+## V2.8 update
+- Default human-only balanced boards (2–4 players); one pupil receives one CPU for testing. Optional four-seat fill mode. Demo retains three CPUs.
+- CPUs roll after 2–5 seconds and answer after 5–12 seconds (up to a challenge deadline); 65% correct-answer probability.
+- Same-browser automatic recovery uses a temporary browser token; teacher can view private one-use recovery codes, which rotate the pupil token. Connection labels reflect the last heartbeat, not guaranteed physical connectivity. No bot takes over a disconnected seat.
+- Close existing sessions before deployment. Recovery codes should be shared privately; browser storage may be cleared in private browsing or by school policy. Live browser tests still required.

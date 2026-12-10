@@ -1,0 +1,1 @@
+V2.8 cumulative: merge into existing repository and commit. See README. No Firebase or Cloudflare setting changes.
